@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sticky Notes Board"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="Type a quick note...">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_note_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textColorHint="?android:attr/textColorHint"
+            android:inputType="textMultiLine"
+            android:minLines="2" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Color Palette Selection -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="12dp">
+
+        <ImageButton
+            android:id="@+id/color_yellow"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="#FFF59D"
+            android:layout_marginHorizontal="6dp"
+            android:contentDescription="Yellow" />
+
+        <ImageButton
+            android:id="@+id/color_cyan"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="#80DEEA"
+            android:layout_marginHorizontal="6dp"
+            android:contentDescription="Cyan" />
+
+        <ImageButton
+            android:id="@+id/color_pink"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="#F48FB1"
+            android:layout_marginHorizontal="6dp"
+            android:contentDescription="Pink" />
+
+        <ImageButton
+            android:id="@+id/color_violet"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="#C5CAE9"
+            android:layout_marginHorizontal="6dp"
+            android:contentDescription="Violet" />
+
+        <ImageButton
+            android:id="@+id/color_green"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="#C8E6C9"
+            android:layout_marginHorizontal="6dp"
+            android:contentDescription="Green" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_save_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Pin Sticky Note" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_sticky_notes"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>

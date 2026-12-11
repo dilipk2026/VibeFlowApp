@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/item_habit_container"
+    android:layout_width="match_parent"
+    android:layout_height="36dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="8dp">
+
+    <TextView
+        android:id="@+id/text_habit_title"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Habit Name"
+        android:textSize="13sp"
+        android:textColor="#FFFFFF"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/text_habit_streak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔥 5 Days"
+        android:textSize="11sp"
+        android:textColor="#FB923C"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_habit_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="✔ Check"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#00F0FF" />
+
+</LinearLayout>

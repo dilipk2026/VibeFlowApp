@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Primary Colors -->
+    <color name="primary">#7C3AED</color>
+    <color name="primary_variant">#5B21B6</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- High-Contrast Dark Mode Color Tokens -->
+    <color name="dark_bg_main">#0B0D14</color>
+    <color name="dark_bg_secondary">#121725</color>
+    <color name="dark_surface_card">#1A2233</color>
+    <color name="dark_surface_elevated">#222D42</color>
+
+    <color name="text_primary_dark">#F5F7FF</color>
+    <color name="text_secondary_dark">#B8C1D6</color>
+    <color name="text_hint_dark">#8792A8</color>
+    <color name="border_dark">#35415A</color>
+
+    <!-- Priority Colors -->
+    <color name="priority_low">#4ADE80</color>
+    <color name="priority_medium">#45B8FF</color>
+    <color name="priority_high">#FBBF24</color>
+    <color name="priority_urgent">#FB7185</color>
+
+    <!-- UI Surface & Backgrounds -->
+    <color name="surface_dark">#1C1B1F</color>
+    <color name="surface_light">#F6F5F8</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_background_dark">#1A2233</color>
+
+    <!-- Accents & Gradients -->
+    <color name="gradient_start">#7F00FF</color>
+    <color name="gradient_end">#E100FF</color>
+    <color name="neon_blue">#00E5FF</color>
+    <color name="spotify_green">#1DB954</color>
+
+    <!-- Base Theme Colors -->
+    <color name="theme_base_primary">#7C3AED</color>
+    <color name="theme_base_primary_variant">#5B21B6</color>
+    <color name="theme_base_on_primary">#FFFFFF</color>
+    <color name="theme_base_secondary">#00F0FF</color>
+    <color name="theme_base_on_secondary">#000000</color>
+    <color name="theme_base_status_bar">#0B0D14</color>
+    <color name="theme_base_window_bg">#0B0D14</color>
+    <color name="theme_base_text_primary">#F5F7FF</color>
+    <color name="theme_base_text_secondary">#B8C1D6</color>
+    <color name="theme_base_text_hint">#8792A8</color>
+    <color name="theme_base_surface">#1A2233</color>
+    <color name="theme_base_on_surface">#F5F7FF</color>
+
+    <!-- 1. Midnight Purple -->
+    <color name="theme_purple_primary">#A78BFA</color>
+    <color name="theme_purple_primary_variant">#7C3AED</color>
+    <color name="theme_purple_secondary">#EC4899</color>
+    <color name="theme_purple_status_bar">#0D0714</color>
+    <color name="theme_purple_window_bg">#0D0714</color>
+    <color name="theme_purple_text_primary">#F5F7FF</color>
+    <color name="theme_purple_text_secondary">#B8C1D6</color>
+    <color name="theme_purple_surface">#1A162B</color>
+
+    <!-- 2. Ocean Blue -->
+    <color name="theme_ocean_primary">#38BDF8</color>
+    <color name="theme_ocean_primary_variant">#0284C7</color>
+    <color name="theme_ocean_secondary">#00E5FF</color>
+    <color name="theme_ocean_status_bar">#081627</color>
+    <color name="theme_ocean_window_bg">#081627</color>
+    <color name="theme_ocean_text_primary">#F5F7FF</color>
+    <color name="theme_ocean_text_secondary">#B8C1D6</color>
+    <color name="theme_ocean_surface">#0F243A</color>
+
+    <!-- 3. Sunset Glow -->
+    <color name="theme_sunset_primary">#FB923C</color>
+    <color name="theme_sunset_primary_variant">#F97316</color>
+    <color name="theme_sunset_secondary">#FACC15</color>
+    <color name="theme_sunset_status_bar">#1A0C05</color>
+    <color name="theme_sunset_window_bg">#1A0C05</color>
+    <color name="theme_sunset_text_primary">#F5F7FF</color>
+    <color name="theme_sunset_text_secondary">#FED7AA</color>
+    <color name="theme_sunset_surface">#2A180E</color>
+
+    <!-- 4. Emerald Forest -->
+    <color name="theme_emerald_primary">#34D399</color>
+    <color name="theme_emerald_primary_variant">#059669</color>
+    <color name="theme_emerald_secondary">#6EE7B7</color>
+    <color name="theme_emerald_status_bar">#041711</color>
+    <color name="theme_emerald_window_bg">#041711</color>
+    <color name="theme_emerald_text_primary">#F5F7FF</color>
+    <color name="theme_emerald_text_secondary">#A7F3D0</color>
+    <color name="theme_emerald_surface">#0A291E</color>
+
+    <!-- 5. Rose Gold -->
+    <color name="theme_rose_primary">#FB7185</color>
+    <color name="theme_rose_primary_variant">#E11D48</color>
+    <color name="theme_rose_secondary">#FDA4AF</color>
+    <color name="theme_rose_status_bar">#1C0A10</color>
+    <color name="theme_rose_window_bg">#1C0A10</color>
+    <color name="theme_rose_text_primary">#F5F7FF</color>
+    <color name="theme_rose_text_secondary">#FECDD3</color>
+    <color name="theme_rose_surface">#2B131C</color>
+
+    <!-- 6. Cyber Neon -->
+    <color name="theme_cyber_primary">#00F0FF</color>
+    <color name="theme_cyber_primary_variant">#00B8D4</color>
+    <color name="theme_cyber_secondary">#FF007F</color>
+    <color name="theme_cyber_status_bar">#050B14</color>
+    <color name="theme_cyber_window_bg">#050B14</color>
+    <color name="theme_cyber_text_primary">#F5F7FF</color>
+    <color name="theme_cyber_text_secondary">#A5F3FC</color>
+    <color name="theme_cyber_surface">#0D1D33</color>
+
+    <!-- 7. Arctic Glass -->
+    <color name="theme_arctic_primary">#38BDF8</color>
+    <color name="theme_arctic_primary_variant">#0284C7</color>
+    <color name="theme_arctic_secondary">#E0F2FE</color>
+    <color name="theme_arctic_status_bar">#0F172A</color>
+    <color name="theme_arctic_window_bg">#0F172A</color>
+    <color name="theme_arctic_text_primary">#F5F7FF</color>
+    <color name="theme_arctic_text_secondary">#BAE6FD</color>
+    <color name="theme_arctic_surface">#1E293B</color>
+
+    <!-- 8. Pure AMOLED -->
+    <color name="theme_amoled_primary">#00F0FF</color>
+    <color name="theme_amoled_primary_variant">#7C3AED</color>
+    <color name="theme_amoled_secondary">#EC4899</color>
+    <color name="theme_amoled_status_bar">#000000</color>
+    <color name="theme_amoled_window_bg">#000000</color>
+    <color name="theme_amoled_text_primary">#FFFFFF</color>
+    <color name="theme_amoled_text_secondary">#CCCCCC</color>
+    <color name="theme_amoled_surface">#121212</color>
+
+    <!-- 9. Classic Light -->
+    <color name="theme_light_primary">#6750A4</color>
+    <color name="theme_light_primary_variant">#4F378B</color>
+    <color name="theme_light_secondary">#625B71</color>
+    <color name="theme_light_status_bar">#6750A4</color>
+    <color name="theme_light_window_bg">#F6F5F8</color>
+    <color name="theme_light_text_primary">#1C1B1F</color>
+    <color name="theme_light_text_secondary">#49454F</color>
+    <color name="theme_light_text_hint">#79747E</color>
+    <color name="theme_light_surface">#FFFFFF</color>
+
+    <!-- 10. Classic Dark -->
+    <color name="theme_dark_primary">#D0BCFF</color>
+    <color name="theme_dark_primary_variant">#381E72</color>
+    <color name="theme_dark_secondary">#CCC2DC</color>
+    <color name="theme_dark_status_bar">#1C1B1F</color>
+    <color name="theme_dark_window_bg">#1C1B1F</color>
+    <color name="theme_dark_text_primary">#F5F7FF</color>
+    <color name="theme_dark_text_secondary">#CAC4D0</color>
+    <color name="theme_dark_surface">#2B2930</color>
+</resources>

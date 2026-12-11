@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.VibeFlow" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/theme_base_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_base_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_base_secondary</item>
+        <item name="colorOnSecondary">@color/theme_base_on_secondary</item>
+        <item name="android:statusBarColor">@color/theme_base_status_bar</item>
+        <item name="android:windowBackground">@color/theme_base_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_base_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_base_text_secondary</item>
+        <item name="android:textColorHint">@color/theme_base_text_hint</item>
+        <item name="colorSurface">@color/theme_base_surface</item>
+        <item name="colorOnSurface">@color/theme_base_on_surface</item>
+        <item name="cardBackgroundColor">@color/theme_base_surface</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.VibeFlow.BottomSheetDialog</item>
+        <item name="dialogTheme">@style/Theme.VibeFlow.Dialog</item>
+    </style>
+</resources>

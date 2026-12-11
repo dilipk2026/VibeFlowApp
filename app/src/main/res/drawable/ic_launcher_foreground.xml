@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Glass Ring -->
+    <path
+        android:pathData="M54,14 A40,40 0 1,0 54,94 A40,40 0 1,0 54,14 Z"
+        android:strokeWidth="0.8"
+        android:strokeColor="#3300F0FF"
+        android:fillColor="#00000000" />
+
+    <!-- Glassmorphic Inner Shield -->
+    <path
+        android:pathData="M31,21 h46 a13.5,13.5 0 0,1 13.5,13.5 v46 a13.5,13.5 0 0,1 -13.5,13.5 h-46 a13.5,13.5 0 0,1 -13.5,-13.5 v-46 a13.5,13.5 0 0,1 13.5,-13.5 z"
+        android:strokeWidth="1"
+        android:strokeColor="#4DFFFFFF"
+        android:fillColor="#261A2233" />
+
+    <!-- Dynamic V Flow (Equalizer + Checkmark + Wave) -->
+    <path
+        android:pathData="M29.5,44.3 L46.4,73.8 L54.8,57 L63.3,69.6 L78.5,44.3"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="29.5" android:startY="44.3"
+                android:endX="78.5" android:endY="73.8"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#00F0FF" />
+                <item android:offset="0.5" android:color="#7C3AED" />
+                <item android:offset="1.0" android:color="#FF2E93" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Equalizer Pulse Accents -->
+    <path
+        android:pathData="M38,38 V48.5"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#CC00F0FF" />
+
+    <path
+        android:pathData="M54,31.6 V46.4"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeColor="#A78BFA" />
+
+    <path
+        android:pathData="M70,38 V48.5"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#CCFF2E93" />
+
+    <!-- Glowing Flow Nodes -->
+    <path
+        android:pathData="M29.5,44.3 m-2.7,0 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0"
+        android:fillColor="#00F0FF" />
+
+    <path
+        android:pathData="M46.4,73.8 m-2.7,0 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0"
+        android:fillColor="#7C3AED" />
+
+    <path
+        android:pathData="M78.5,44.3 m-2.7,0 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0"
+        android:fillColor="#FF2E93" />
+
+</vector>

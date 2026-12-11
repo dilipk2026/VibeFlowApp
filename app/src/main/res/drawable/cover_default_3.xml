@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background Gradient Ocean Blue to Cyan -->
+    <path
+        android:pathData="M0,0h200v200h-200z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0" android:startY="0"
+                android:endX="200" android:endY="200"
+                android:startColor="#082032"
+                android:endColor="#00F0FF" />
+        </aapt:attr>
+    </path>
+
+    <!-- Concentric Circles -->
+    <path
+        android:pathData="M100,100 m-50,0 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0"
+        android:strokeWidth="2"
+        android:strokeColor="#50FFFFFF"
+        android:fillColor="#00000000" />
+
+</vector>

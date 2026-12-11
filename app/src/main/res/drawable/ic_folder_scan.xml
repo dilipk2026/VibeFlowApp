@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Folder Music -->
+    <path
+        android:pathData="M20,6H12L10,4H4C2.9,4 2.01,4.9 2.01,6L2,18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V8C22,6.9 21.1,6 20,6ZM20,18H4V8H20V18ZM14,10V14.55C13.69,14.21 13.24,14 12.73,14C11.63,14 10.73,14.9 10.73,16C10.73,17.1 11.63,18 12.73,18C13.83,18 14.73,17.1 14.73,16V12H17V10H14Z"
+        android:fillColor="#FFFFFF" />
+</vector>

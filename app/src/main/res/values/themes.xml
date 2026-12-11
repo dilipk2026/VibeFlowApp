@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base App Theme -->
+    <style name="Theme.VibeFlow" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/theme_base_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_base_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_base_secondary</item>
+        <item name="colorOnSecondary">@color/theme_base_on_secondary</item>
+        <item name="android:statusBarColor">@color/theme_base_status_bar</item>
+        <item name="android:windowBackground">@color/theme_base_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_base_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_base_text_secondary</item>
+        <item name="android:textColorHint">@color/theme_base_text_hint</item>
+        <item name="colorSurface">@color/theme_base_surface</item>
+        <item name="colorOnSurface">@color/theme_base_on_surface</item>
+        <item name="cardBackgroundColor">@color/theme_base_surface</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.VibeFlow.BottomSheetDialog</item>
+        <item name="dialogTheme">@style/Theme.VibeFlow.Dialog</item>
+    </style>
+
+    <!-- Bottom Sheet Dialog Theme -->
+    <style name="Theme.VibeFlow.BottomSheetDialog" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.VibeFlow.BottomSheet</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+        <item name="colorSurface">?attr/colorSurface</item>
+        <item name="colorOnSurface">?attr/colorOnSurface</item>
+        <item name="android:textColorPrimary">?android:attr/textColorPrimary</item>
+        <item name="android:textColorSecondary">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="Widget.VibeFlow.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/colorSurface</item>
+    </style>
+
+    <!-- Dialog Theme -->
+    <style name="Theme.VibeFlow.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:colorBackground">?attr/colorSurface</item>
+        <item name="colorSurface">?attr/colorSurface</item>
+        <item name="colorOnSurface">?attr/colorOnSurface</item>
+        <item name="android:textColorPrimary">?android:attr/textColorPrimary</item>
+        <item name="android:textColorSecondary">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- 1. Midnight Purple -->
+    <style name="Theme.VibeFlow.MidnightPurple" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_purple_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_purple_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_purple_secondary</item>
+        <item name="android:statusBarColor">@color/theme_purple_status_bar</item>
+        <item name="android:windowBackground">@color/theme_purple_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_purple_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_purple_text_secondary</item>
+        <item name="colorSurface">@color/theme_purple_surface</item>
+        <item name="cardBackgroundColor">@color/theme_purple_surface</item>
+    </style>
+
+    <!-- 2. Ocean Blue -->
+    <style name="Theme.VibeFlow.OceanBlue" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_ocean_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_ocean_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_ocean_secondary</item>
+        <item name="android:statusBarColor">@color/theme_ocean_status_bar</item>
+        <item name="android:windowBackground">@color/theme_ocean_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_ocean_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_ocean_text_secondary</item>
+        <item name="colorSurface">@color/theme_ocean_surface</item>
+        <item name="cardBackgroundColor">@color/theme_ocean_surface</item>
+    </style>
+
+    <!-- 3. Sunset Glow -->
+    <style name="Theme.VibeFlow.SunsetGlow" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_sunset_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_sunset_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_sunset_secondary</item>
+        <item name="android:statusBarColor">@color/theme_sunset_status_bar</item>
+        <item name="android:windowBackground">@color/theme_sunset_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_sunset_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_sunset_text_secondary</item>
+        <item name="colorSurface">@color/theme_sunset_surface</item>
+        <item name="cardBackgroundColor">@color/theme_sunset_surface</item>
+    </style>
+
+    <!-- 4. Emerald Forest -->
+    <style name="Theme.VibeFlow.EmeraldForest" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_emerald_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_emerald_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_emerald_secondary</item>
+        <item name="android:statusBarColor">@color/theme_emerald_status_bar</item>
+        <item name="android:windowBackground">@color/theme_emerald_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_emerald_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_emerald_text_secondary</item>
+        <item name="colorSurface">@color/theme_emerald_surface</item>
+        <item name="cardBackgroundColor">@color/theme_emerald_surface</item>
+    </style>
+
+    <!-- 5. Rose Gold -->
+    <style name="Theme.VibeFlow.RoseGold" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_rose_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_rose_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_rose_secondary</item>
+        <item name="android:statusBarColor">@color/theme_rose_status_bar</item>
+        <item name="android:windowBackground">@color/theme_rose_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_rose_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_rose_text_secondary</item>
+        <item name="colorSurface">@color/theme_rose_surface</item>
+        <item name="cardBackgroundColor">@color/theme_rose_surface</item>
+    </style>
+
+    <!-- 6. Cyber Neon -->
+    <style name="Theme.VibeFlow.CyberNeon" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_cyber_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_cyber_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_secondary</item>
+        <item name="colorSecondary">@color/theme_cyber_secondary</item>
+        <item name="android:statusBarColor">@color/theme_cyber_status_bar</item>
+        <item name="android:windowBackground">@color/theme_cyber_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_cyber_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_cyber_text_secondary</item>
+        <item name="colorSurface">@color/theme_cyber_surface</item>
+        <item name="cardBackgroundColor">@color/theme_cyber_surface</item>
+    </style>
+
+    <!-- 7. Arctic Glass -->
+    <style name="Theme.VibeFlow.ArcticGlass" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_arctic_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_arctic_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_arctic_secondary</item>
+        <item name="android:statusBarColor">@color/theme_arctic_status_bar</item>
+        <item name="android:windowBackground">@color/theme_arctic_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_arctic_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_arctic_text_secondary</item>
+        <item name="colorSurface">@color/theme_arctic_surface</item>
+        <item name="cardBackgroundColor">@color/theme_arctic_surface</item>
+    </style>
+
+    <!-- 8. Pure AMOLED -->
+    <style name="Theme.VibeFlow.Amoled" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_amoled_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_amoled_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_secondary</item>
+        <item name="colorSecondary">@color/theme_amoled_secondary</item>
+        <item name="android:statusBarColor">@color/theme_amoled_status_bar</item>
+        <item name="android:windowBackground">@color/theme_amoled_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_amoled_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_amoled_text_secondary</item>
+        <item name="colorSurface">@color/theme_amoled_surface</item>
+        <item name="cardBackgroundColor">@color/theme_amoled_surface</item>
+    </style>
+
+    <!-- 9. Classic Light -->
+    <style name="Theme.VibeFlow.ClassicLight" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/theme_light_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_light_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_light_secondary</item>
+        <item name="android:statusBarColor">@color/theme_light_status_bar</item>
+        <item name="android:windowBackground">@color/theme_light_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_light_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_light_text_secondary</item>
+        <item name="android:textColorHint">@color/theme_light_text_hint</item>
+        <item name="colorSurface">@color/theme_light_surface</item>
+        <item name="colorOnSurface">@color/theme_light_text_primary</item>
+        <item name="cardBackgroundColor">@color/theme_light_surface</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.VibeFlow.BottomSheetDialog</item>
+        <item name="dialogTheme">@style/Theme.VibeFlow.Dialog</item>
+    </style>
+
+    <!-- 10. Classic Dark -->
+    <style name="Theme.VibeFlow.ClassicDark" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_dark_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_dark_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_dark_primary_variant</item>
+        <item name="colorSecondary">@color/theme_dark_secondary</item>
+        <item name="android:statusBarColor">@color/theme_dark_status_bar</item>
+        <item name="android:windowBackground">@color/theme_dark_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_dark_text_secondary</item>
+        <item name="colorSurface">@color/theme_dark_surface</item>
+        <item name="cardBackgroundColor">@color/theme_dark_surface</item>
+    </style>
+</resources>

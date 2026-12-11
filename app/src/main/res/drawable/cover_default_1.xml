@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background Gradient Cyan to Violet -->
+    <path
+        android:pathData="M0,0h200v200h-200z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0" android:startY="0"
+                android:endX="200" android:endY="200"
+                android:startColor="#00F0FF"
+                android:endColor="#7C3AED" />
+        </aapt:attr>
+    </path>
+
+    <!-- Inner Vinyl Grooves -->
+    <path
+        android:pathData="M100,100 m-60,0 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#30FFFFFF"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M100,100 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#30FFFFFF"
+        android:fillColor="#00000000" />
+
+    <!-- Center Hole -->
+    <path
+        android:pathData="M100,100 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"
+        android:fillColor="#090D16" />
+
+</vector>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    android:background="?android:windowBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Configure VibeFlow Widget"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Customize your widget accent theme and display preferences."
+            android:textSize="13sp"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <!-- Theme Selection -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Widget Glass Theme Accent"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <RadioGroup
+            android:id="@+id/radio_group_widget_theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/widget_theme_purple"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Midnight Purple" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_blue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ocean Blue" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_sunset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sunset Glow" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_emerald"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Emerald Forest" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_rose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rose Gold" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_cyber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cyber Neon" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_glass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Arctic Glass" />
+
+            <RadioButton
+                android:id="@+id/widget_theme_amoled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pure AMOLED" />
+        </RadioGroup>
+
+        <!-- Note Selection for Notes Widget -->
+        <TextView
+            android:id="@+id/label_note_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Select Sticky Note (Notes Widget Only)"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <Spinner
+            android:id="@+id/spinner_notes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/btn_save_widget_config"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Apply &amp; Add Widget" />
+
+    </LinearLayout>
+
+</ScrollView>
