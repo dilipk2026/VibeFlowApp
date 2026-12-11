@@ -8,14 +8,14 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.vibeflow.data.database.AppDatabase;
 import com.vibeflow.data.entity.StickyNoteEntity;
 import com.vibeflow.databinding.DialogStickyNotesBinding;
+import com.vibeflow.ui.components.GlassBottomSheet;
 import com.vibeflow.ui.notes.adapter.StickyNoteAdapter;
 import java.util.concurrent.Executors;
 
-public class StickyNotesDialog extends BottomSheetDialogFragment {
+public class StickyNotesDialog extends GlassBottomSheet {
 
     private DialogStickyNotesBinding binding;
     private StickyNoteAdapter adapter;

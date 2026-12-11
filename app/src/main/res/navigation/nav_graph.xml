@@ -14,7 +14,7 @@
     <fragment
         android:id="@+id/navigation_todo"
         android:name="com.vibeflow.ui.todo.TodoFragment"
-        android:label="Todo"
+        android:label="Tasks"
         tools:layout="@layout/fragment_todo" />
 
     <fragment
@@ -22,6 +22,18 @@
         android:name="com.vibeflow.ui.music.MusicFragment"
         android:label="Music"
         tools:layout="@layout/fragment_music" />
+
+    <fragment
+        android:id="@+id/navigation_focus"
+        android:name="com.vibeflow.ui.focus.FocusFragment"
+        android:label="Focus"
+        tools:layout="@layout/fragment_focus" />
+
+    <fragment
+        android:id="@+id/navigation_more"
+        android:name="com.vibeflow.ui.more.MoreFragment"
+        android:label="More"
+        tools:layout="@layout/fragment_more" />
 
     <fragment
         android:id="@+id/navigation_alarms"

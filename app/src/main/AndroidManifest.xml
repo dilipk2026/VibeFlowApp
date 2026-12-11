@@ -25,6 +25,70 @@
         android:theme="@style/Theme.VibeFlow">
 
         <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".games.GamesActivity"
+            android:exported="false"
+            android:label="Offline Games Center" />
+
+        <activity
+            android:name=".games.tictactoe.TicTacToeActivity"
+            android:exported="false"
+            android:label="Tic-Tac-Toe" />
+
+        <activity
+            android:name=".games.game2048.Game2048Activity"
+            android:exported="false"
+            android:label="2048 Puzzle" />
+
+        <activity
+            android:name=".games.sudoku.SudokuActivity"
+            android:exported="false"
+            android:label="Sudoku" />
+
+        <activity
+            android:name=".games.memory.MemoryMatchActivity"
+            android:exported="false"
+            android:label="Memory Match" />
+
+        <activity
+            android:name=".games.reaction.ReactionTestActivity"
+            android:exported="false"
+            android:label="Reaction Speed Test" />
+
+        <activity
+            android:name=".games.numberpuzzle.NumberPuzzleActivity"
+            android:exported="false"
+            android:label="15-Puzzle Sliding Tiles" />
+
+        <activity
+            android:name=".player.FullMusicPlayerActivity"
+            android:exported="false"
+            android:label="Now Playing" />
+
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false"
+            android:label="Welcome to VibeFlow 2.0" />
+
+        <activity
+            android:name=".themes.ThemeGalleryActivity"
+            android:exported="false"
+            android:label="Theme Gallery &amp; Customizer" />
+
+        <activity
+            android:name=".ui.components.ThemePreviewActivity"
+            android:exported="false"
+            android:label="Neo-Glass Design Showcase" />
+
+        <activity
             android:name=".widget.WidgetConfigActivity"
             android:exported="true">
             <intent-filter>
@@ -44,14 +108,8 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <service
             android:name=".player.MusicSessionService"

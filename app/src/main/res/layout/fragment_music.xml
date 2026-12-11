@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -7,233 +7,164 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="@dimen/margin_normal"
-        android:gravity="center_horizontal">
+        android:padding="16dp"
+        android:layout_above="@id/mini_player_bar">
 
-        <TextView
-            android:id="@+id/text_music"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_normal"
-            android:text="Music Experience"
-            android:textSize="@dimen/text_size_title"
-            android:textStyle="bold"
-            android:textColor="?attr/colorPrimary" />
-
-        <!-- 3D Rotating Album Art Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_album_art"
-            android:layout_width="@dimen/album_art_size"
-            android:layout_height="@dimen/album_art_size"
-            android:layout_marginTop="@dimen/margin_large"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="10dp"
-            app:strokeWidth="0dp">
-
-            <ImageView
-                android:id="@+id/image_album_art"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/cover_default_1"
-                android:contentDescription="Album Art" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Animated Visualizer Spectrum Bars -->
-        <LinearLayout
-            android:id="@+id/layout_visualizer"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:orientation="horizontal"
-            android:gravity="bottom"
-            android:layout_marginTop="16dp">
-
-            <View
-                android:id="@+id/bar_1"
-                android:layout_width="6dp"
-                android:layout_height="24dp"
-                android:background="?attr/colorPrimary"
-                android:layout_marginHorizontal="3dp" />
-
-            <View
-                android:id="@+id/bar_2"
-                android:layout_width="6dp"
-                android:layout_height="32dp"
-                android:background="?attr/colorPrimary"
-                android:layout_marginHorizontal="3dp" />
-
-            <View
-                android:id="@+id/bar_3"
-                android:layout_width="6dp"
-                android:layout_height="18dp"
-                android:background="?attr/colorPrimary"
-                android:layout_marginHorizontal="3dp" />
-
-            <View
-                android:id="@+id/bar_4"
-                android:layout_width="6dp"
-                android:layout_height="28dp"
-                android:background="?attr/colorPrimary"
-                android:layout_marginHorizontal="3dp" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/text_now_playing_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Select a song to play"
-            android:textSize="@dimen/text_size_subtitle"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/text_now_playing_artist"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Local Music Library"
-            android:textSize="14sp"
-            android:textColor="?android:textColorSecondary" />
-
-        <!-- Playback Seekbar & Controls Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Header Bar -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Offline Music Player"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorPrimary" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/padding_card">
+                android:layout_alignParentEnd="true"
+                android:orientation="horizontal">
 
-                <SeekBar
-                    android:id="@+id/seekbar_playback"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                <ImageButton
+                    android:id="@+id/btn_music_eq"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_theme_aurora"
+                    app:tint="?attr/colorPrimary"
+                    android:contentDescription="Equalizer" />
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="12dp">
+                <ImageButton
+                    android:id="@+id/btn_music_sleep"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_alarm_bell"
+                    app:tint="?attr/colorSecondary"
+                    android:contentDescription="Sleep Timer" />
 
-                    <TextView
-                        android:id="@+id/text_current_time"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:text="00:00"
-                        android:textSize="12sp"
-                        android:textColor="?android:textColorSecondary" />
-
-                    <TextView
-                        android:id="@+id/text_total_time"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:text="00:00"
-                        android:textSize="12sp"
-                        android:textColor="?android:textColorSecondary" />
-                </RelativeLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center">
-
-                    <ImageButton
-                        android:id="@+id/btn_prev"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:src="@drawable/ic_music_stage"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        app:tint="?attr/colorPrimary"
-                        android:contentDescription="Previous" />
-
-                    <ImageButton
-                        android:id="@+id/btn_play_pause"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_marginHorizontal="24dp"
-                        android:src="@drawable/ic_music_stage"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        app:tint="?attr/colorPrimary"
-                        android:contentDescription="Play/Pause" />
-
-                    <ImageButton
-                        android:id="@+id/btn_next"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:src="@drawable/ic_music_stage"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        app:tint="?attr/colorPrimary"
-                        android:contentDescription="Next" />
-                </LinearLayout>
+                <ImageButton
+                    android:id="@+id/btn_music_rescan"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_folder_scan"
+                    app:tint="?android:attr/textColorSecondary"
+                    android:contentDescription="Rescan SAF Folder" />
             </LinearLayout>
+        </RelativeLayout>
 
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Storage / Folder Selection Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="16dp"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:id="@+id/text_selected_folder"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="No custom folder picked"
-                    android:textSize="13sp"
-                    android:textColor="?android:textColorSecondary" />
-
-                <Button
-                    android:id="@+id/btn_select_folder"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Browse SAF"
-                    app:icon="@drawable/ic_folder_scan" />
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Local Song Track List Title & RecyclerView -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_gravity="start"
-            android:text="Local Tracks"
-            android:textSize="18sp"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textStyle="bold" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler_songs"
+        <!-- Search Bar -->
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:clipToPadding="false"
-            android:paddingBottom="80dp" />
+            android:hint="Search Songs, Artists, Albums...">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_search_music"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?android:attr/textColorPrimary"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Songs List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_music_songs"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp" />
+
+        <com.vibeflow.ui.components.EmptyStateView
+            android:id="@+id/empty_music_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
 
     </LinearLayout>
 
-</ScrollView>
+    <!-- Persistent Mini-Player Bar -->
+    <com.vibeflow.ui.components.GlassCard
+        android:id="@+id/mini_player_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+
+            <com.vibeflow.ui.components.AnimatedIconView
+                android:id="@+id/img_mini_art"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_music_stage"
+                android:contentDescription="Mini Art" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:id="@+id/text_mini_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No Track Selected"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/text_mini_artist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tap to browse library"
+                    android:textSize="12sp"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_mini_play_pause"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_music_stage"
+                app:tint="?attr/colorPrimary"
+                android:contentDescription="Play/Pause" />
+
+            <ImageButton
+                android:id="@+id/btn_mini_next"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_music_stage"
+                app:tint="?android:attr/textColorSecondary"
+                android:contentDescription="Next" />
+        </LinearLayout>
+    </com.vibeflow.ui.components.GlassCard>
+
+</RelativeLayout>

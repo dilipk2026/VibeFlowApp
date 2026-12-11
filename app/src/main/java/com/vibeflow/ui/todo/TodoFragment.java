@@ -6,28 +6,26 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.snackbar.Snackbar;
 import com.vibeflow.R;
+import com.vibeflow.data.TaskRepository;
 import com.vibeflow.data.entity.TaskEntity;
 import com.vibeflow.databinding.FragmentTodoBinding;
-import com.vibeflow.ui.drawing.DrawingDialog;
-import com.vibeflow.ui.notes.StickyNotesDialog;
 import com.vibeflow.ui.todo.adapter.TaskAdapter;
-import com.vibeflow.ui.todo.viewmodel.TodoViewModel;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
 
 public class TodoFragment extends Fragment {
 
     private FragmentTodoBinding binding;
-    private TodoViewModel viewModel;
-    private TaskAdapter adapter;
+    private TaskAdapter taskAdapter;
+    private TaskRepository taskRepository;
+    private String currentCategory = "All";
+    private String currentQuery = "";
 
     @Nullable
     @Override
@@ -40,99 +38,127 @@ public class TodoFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(requireActivity()).get(TodoViewModel.class);
+        taskRepository = new TaskRepository(requireContext());
+        setupRecyclerView();
+        setupCategoryChips();
+        setupSearch();
+        setupButtons();
 
-        adapter = new TaskAdapter(new TaskAdapter.OnTaskClickListener() {
+        observeTasks();
+    }
+
+    private void setupRecyclerView() {
+        taskAdapter = new TaskAdapter(new TaskAdapter.OnTaskClickListener() {
             @Override
             public void onTaskCheckChanged(TaskEntity task, boolean isChecked) {
-                task.isCompleted = isChecked;
-                viewModel.update(task);
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    task.isCompleted = isChecked;
+                    taskRepository.update(task, null);
+
+                    if (isChecked && !"None".equalsIgnoreCase(task.repeatSchedule)) {
+                        TaskEntity nextTask = RecurringTaskManager.createNextOccurrence(task);
+                        if (nextTask != null) {
+                            taskRepository.insert(nextTask, () -> TaskReminderManager.scheduleTaskAlarm(requireContext(), nextTask));
+                        }
+                    }
+                });
             }
 
             @Override
             public void onTaskClicked(TaskEntity task) {
-                Toast.makeText(getContext(), "Clicked: " + task.title, Toast.LENGTH_SHORT).show();
+                TaskDetailDialog dialog = TaskDetailDialog.newInstance(task, TodoFragment.this::observeTasks);
+                dialog.show(getChildFragmentManager(), "TaskDetail");
             }
         });
 
-        binding.recyclerTasks.setLayoutManager(new LinearLayoutManager(getContext()));
-        binding.recyclerTasks.setAdapter(adapter);
+        binding.recyclerTasks.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.recyclerTasks.setAdapter(taskAdapter);
+    }
 
-        // Swipe to Delete with Snackbar UNDO
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
-            @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
-            }
+    private void setupCategoryChips() {
+        binding.chipGroupCategories.setOnCheckedChangeListener((group, checkedId) -> {
+            if (checkedId == binding.chipCatPersonal.getId()) currentCategory = "Personal";
+            else if (checkedId == binding.chipCatWork.getId()) currentCategory = "Work";
+            else if (checkedId == binding.chipCatStudy.getId()) currentCategory = "Study";
+            else if (checkedId == binding.chipCatShopping.getId()) currentCategory = "Shopping";
+            else if (checkedId == binding.chipCatHealth.getId()) currentCategory = "Health";
+            else currentCategory = "All";
 
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                int position = viewHolder.getBindingAdapterPosition();
-                TaskEntity deletedTask = adapter.getTaskAt(position);
-
-                if (deletedTask != null) {
-                    viewModel.delete(deletedTask);
-
-                    Snackbar.make(binding.getRoot(), "Task deleted", Snackbar.LENGTH_LONG)
-                            .setAction("UNDO", v -> viewModel.insert(deletedTask))
-                            .show();
-                }
-            }
+            observeTasks();
         });
-        itemTouchHelper.attachToRecyclerView(binding.recyclerTasks);
+    }
 
-        viewModel.getPendingTasks().observe(getViewLifecycleOwner(), tasks -> adapter.setTasks(tasks));
-
+    private void setupSearch() {
         binding.editSearchTasks.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (adapter != null) {
-                    adapter.filter(s != null ? s.toString() : "");
-                }
+                currentQuery = s != null ? s.toString().trim() : "";
+                observeTasks();
             }
 
             @Override
             public void afterTextChanged(Editable s) {}
         });
+    }
 
-        // Priority Filter Chips
-        binding.chipGroupPriority.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (adapter == null || checkedIds.isEmpty()) return;
-            int checkedId = checkedIds.get(0);
-            if (checkedId == R.id.chip_low) adapter.filterByPriority(0);
-            else if (checkedId == R.id.chip_medium) adapter.filterByPriority(1);
-            else if (checkedId == R.id.chip_high) adapter.filterByPriority(2);
-            else if (checkedId == R.id.chip_urgent) adapter.filterByPriority(3);
-            else adapter.filterByPriority(-1);
-        });
-
-        // Sticky Notes Board Launcher
-        binding.cardStickyNotes.setOnClickListener(v -> {
-            StickyNotesDialog notesDialog = new StickyNotesDialog();
-            notesDialog.show(getParentFragmentManager(), "StickyNotesDialog");
-        });
-
-        // VibeDraw Sketch Pad Launcher
-        binding.cardVibedraw.setOnClickListener(v -> {
-            DrawingDialog drawingDialog = new DrawingDialog();
-            drawingDialog.show(getParentFragmentManager(), "DrawingDialog");
-        });
-
-        binding.fabAddTask.setOnClickListener(v -> {
+    private void setupButtons() {
+        binding.btnAddTask.setOnClickListener(v -> {
             AddTaskBottomSheet bottomSheet = new AddTaskBottomSheet();
-            bottomSheet.show(getParentFragmentManager(), "AddTaskBottomSheet");
+            bottomSheet.setListener(this::observeTasks);
+            bottomSheet.show(getChildFragmentManager(), "AddTaskTodo");
         });
 
-        View.OnClickListener openFocusTimer = v -> {
-            FocusTimerDialog dialog = new FocusTimerDialog();
-            dialog.show(getParentFragmentManager(), "FocusTimerDialog");
-        };
+        binding.btnTaskAnalytics.setOnClickListener(v -> {
+            TaskAnalyticsDialog dialog = new TaskAnalyticsDialog();
+            dialog.show(getChildFragmentManager(), "TaskAnalytics");
+        });
 
-        binding.btnOpenFocusTimer.setOnClickListener(openFocusTimer);
-        binding.cardFocusTimer.setOnClickListener(openFocusTimer);
+        binding.btnTaskCalendar.setOnClickListener(v -> {
+            TaskCalendarDialog dialog = new TaskCalendarDialog();
+            dialog.show(getChildFragmentManager(), "TaskCalendar");
+        });
+    }
+
+    private void observeTasks() {
+        if (getContext() == null || binding == null) return;
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            List<TaskEntity> baseList;
+            if (!currentQuery.isEmpty()) {
+                baseList = taskRepository.searchTasksSync(currentQuery);
+            } else {
+                baseList = taskRepository.getAllTasksSync();
+            }
+
+            List<TaskEntity> filtered = new ArrayList<>();
+            for (TaskEntity task : baseList) {
+                if ("All".equalsIgnoreCase(currentCategory) || currentCategory.equalsIgnoreCase(task.category)) {
+                    filtered.add(task);
+                }
+            }
+
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
+                    if (binding == null) return;
+                    if (filtered.isEmpty()) {
+                        binding.recyclerTasks.setVisibility(View.GONE);
+                        binding.emptyTasksView.setVisibility(View.VISIBLE);
+                        binding.emptyTasksView.setEmptyState(
+                                R.drawable.ic_todo_workspace,
+                                "No Tasks Found",
+                                "Create a new task to get into your flow."
+                        );
+                    } else {
+                        binding.recyclerTasks.setVisibility(View.VISIBLE);
+                        binding.emptyTasksView.setVisibility(View.GONE);
+                        taskAdapter.setTasks(filtered);
+                    }
+                });
+            }
+        });
     }
 
     @Override

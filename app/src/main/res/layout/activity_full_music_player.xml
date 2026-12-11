@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D14"
+    android:padding="20dp">
+
+    <!-- Top Navigation Header -->
+    <RelativeLayout
+        android:id="@+id/header_full_player"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true">
+
+        <ImageButton
+            android:id="@+id/btn_full_close"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_nav_home"
+            app:tint="#FFFFFF"
+            android:contentDescription="Close Player" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="NOW PLAYING"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary"
+            android:letterSpacing="0.1" />
+
+        <ImageButton
+            android:id="@+id/btn_full_favorite"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_music_stage"
+            app:tint="#FF2E93"
+            android:contentDescription="Favorite" />
+    </RelativeLayout>
+
+    <!-- Album Artwork Card & Visualizer -->
+    <LinearLayout
+        android:id="@+id/container_full_artwork"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header_full_player"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <com.vibeflow.ui.components.AnimatedIconView
+            android:id="@+id/img_full_artwork"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:src="@drawable/ic_music_stage"
+            android:contentDescription="Album Art" />
+
+        <com.vibeflow.player.VisualizerView
+            android:id="@+id/visualizer_full"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="20dp" />
+    </LinearLayout>
+
+    <!-- Song Info Section -->
+    <LinearLayout
+        android:id="@+id/container_full_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/container_full_artwork"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/text_full_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No Song Selected"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#F5F7FF"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/text_full_artist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Select a track to start playback"
+            android:textSize="13sp"
+            android:textColor="#B8C1D6"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- Seekbar & Timers -->
+    <LinearLayout
+        android:id="@+id/container_full_seekbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/container_full_info"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <SeekBar
+            android:id="@+id/seekbar_full"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:progressTint="?attr/colorPrimary"
+            android:thumbTint="?attr/colorSecondary" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:paddingHorizontal="12dp">
+
+            <TextView
+                android:id="@+id/text_full_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textSize="11sp"
+                android:textColor="#8792A8" />
+
+            <TextView
+                android:id="@+id/text_full_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="00:00"
+                android:textSize="11sp"
+                android:textColor="#8792A8" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <!-- Main Playback Controls Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/container_full_seekbar"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_centerHorizontal="true">
+
+        <ImageButton
+            android:id="@+id/btn_full_prev"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_music_stage"
+            app:tint="#FFFFFF"
+            android:contentDescription="Previous" />
+
+        <com.vibeflow.ui.components.GlossyButton
+            android:id="@+id/btn_full_play_pause"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginHorizontal="24dp"
+            android:text="▶"
+            android:textSize="24sp" />
+
+        <ImageButton
+            android:id="@+id/btn_full_next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_music_stage"
+            app:tint="#FFFFFF"
+            android:contentDescription="Next" />
+    </LinearLayout>
+
+</RelativeLayout>

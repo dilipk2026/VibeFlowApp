@@ -2,9 +2,12 @@ package com.vibeflow.ui.todo;
 
 import android.content.Context;
 import android.os.CountDownTimer;
+import com.vibeflow.data.database.AppDatabase;
+import com.vibeflow.data.entity.FocusSessionEntity;
 import com.vibeflow.notifications.NotificationHelper;
 import com.vibeflow.widget.WidgetUtils;
 import java.util.Locale;
+import java.util.concurrent.Executors;
 
 public class FocusTimerManager {
 
@@ -51,11 +54,15 @@ public class FocusTimerManager {
             @Override
             public void onFinish() {
                 isRunning = false;
+                long sessionDurationMins = durationMillis / 1000 / 60;
                 timeLeftMillis = durationMillis;
-                if (listener != null) {
-                    listener.onFinish();
-                }
+
                 if (context != null) {
+                    Executors.newSingleThreadExecutor().execute(() -> {
+                        AppDatabase db = AppDatabase.getDatabase(context.getApplicationContext());
+                        db.focusSessionDao().insert(new FocusSessionEntity(modeName, (int) sessionDurationMins, System.currentTimeMillis(), true));
+                    });
+
                     NotificationHelper.createNotificationChannels(context);
                     NotificationHelper.showNotification(
                             context,
@@ -65,6 +72,10 @@ public class FocusTimerManager {
                             "Great job completing your " + modeName + "! Take a break."
                     );
                     WidgetUtils.notifyAllWidgetsChanged(context);
+                }
+
+                if (listener != null) {
+                    listener.onFinish();
                 }
             }
         }.start();

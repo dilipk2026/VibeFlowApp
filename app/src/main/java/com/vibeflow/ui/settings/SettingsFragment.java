@@ -20,8 +20,12 @@ import com.vibeflow.data.BackupManager;
 import com.vibeflow.data.database.AppDatabase;
 import com.vibeflow.data.entity.TaskEntity;
 import com.vibeflow.databinding.FragmentSettingsBinding;
+import com.vibeflow.permissions.PermissionRepository;
 import com.vibeflow.permissions.PermissionSettingsActivity;
+import com.vibeflow.themes.ThemeGalleryActivity;
 import com.vibeflow.themes.ThemeManager;
+import com.vibeflow.ui.components.GlassDialog;
+import com.vibeflow.ui.onboarding.OnboardingActivity;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
@@ -68,6 +72,30 @@ public class SettingsFragment extends Fragment {
         SharedPreferences prefs = requireActivity().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         int savedRadioId = prefs.getInt(KEY_MUSIC_THEME_RADIO, R.id.theme_midnight_purple);
         binding.radioGroupGlobalTheme.check(savedRadioId);
+
+        binding.btnOpenThemeGallery.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), ThemeGalleryActivity.class);
+            startActivity(intent);
+        });
+
+        binding.btnReopenOnboarding.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), OnboardingActivity.class);
+            startActivity(intent);
+        });
+
+        binding.btnResetOnboarding.setOnClickListener(v -> {
+            GlassDialog.createGlassDialog(
+                    requireContext(),
+                    "Reset Onboarding Setup?",
+                    "This will reset your onboarding completion flag and launch the first-time setup guide.",
+                    "Reset & Launch",
+                    () -> {
+                        PermissionRepository.setCompletedOnboarding(requireContext(), false);
+                        Intent intent = new Intent(requireContext(), OnboardingActivity.class);
+                        startActivity(intent);
+                    }
+            ).show();
+        });
 
         binding.radioGroupGlobalTheme.setOnCheckedChangeListener((group, checkedId) -> {
             int themeResId = getThemeResId(checkedId);

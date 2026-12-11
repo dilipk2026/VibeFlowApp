@@ -22,24 +22,26 @@
     <!-- Bottom Sheet Dialog Theme -->
     <style name="Theme.VibeFlow.BottomSheetDialog" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.VibeFlow.BottomSheet</item>
-        <item name="android:colorBackground">?attr/colorSurface</item>
-        <item name="colorSurface">?attr/colorSurface</item>
-        <item name="colorOnSurface">?attr/colorOnSurface</item>
-        <item name="android:textColorPrimary">?android:attr/textColorPrimary</item>
-        <item name="android:textColorSecondary">?android:attr/textColorSecondary</item>
+        <item name="android:colorBackground">@color/theme_base_surface</item>
+        <item name="colorSurface">@color/theme_base_surface</item>
+        <item name="colorOnSurface">@color/theme_base_on_surface</item>
+        <item name="android:textColorPrimary">@color/theme_base_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_base_text_secondary</item>
+        <item name="android:textColorHint">@color/theme_base_text_hint</item>
     </style>
 
     <style name="Widget.VibeFlow.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
-        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="backgroundTint">@color/theme_base_surface</item>
     </style>
 
     <!-- Dialog Theme -->
     <style name="Theme.VibeFlow.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
-        <item name="android:colorBackground">?attr/colorSurface</item>
-        <item name="colorSurface">?attr/colorSurface</item>
-        <item name="colorOnSurface">?attr/colorOnSurface</item>
-        <item name="android:textColorPrimary">?android:attr/textColorPrimary</item>
-        <item name="android:textColorSecondary">?android:attr/textColorSecondary</item>
+        <item name="android:colorBackground">@color/theme_base_surface</item>
+        <item name="colorSurface">@color/theme_base_surface</item>
+        <item name="colorOnSurface">@color/theme_base_on_surface</item>
+        <item name="android:textColorPrimary">@color/theme_base_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_base_text_secondary</item>
+        <item name="android:textColorHint">@color/theme_base_text_hint</item>
     </style>
 
     <!-- 1. Midnight Purple -->
@@ -184,5 +186,61 @@
         <item name="android:textColorSecondary">@color/theme_dark_text_secondary</item>
         <item name="colorSurface">@color/theme_dark_surface</item>
         <item name="cardBackgroundColor">@color/theme_dark_surface</item>
+    </style>
+
+    <!-- 11. Lavender Dream -->
+    <style name="Theme.VibeFlow.Lavender" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_lavender_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_lavender_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_primary</item>
+        <item name="colorSecondary">@color/theme_lavender_secondary</item>
+        <item name="android:statusBarColor">@color/theme_lavender_status_bar</item>
+        <item name="android:windowBackground">@color/theme_lavender_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_lavender_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_lavender_text_secondary</item>
+        <item name="colorSurface">@color/theme_lavender_surface</item>
+        <item name="cardBackgroundColor">@color/theme_lavender_surface</item>
+    </style>
+
+    <!-- 12. Solar Gold -->
+    <style name="Theme.VibeFlow.Solar" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_solar_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_solar_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_secondary</item>
+        <item name="colorSecondary">@color/theme_solar_secondary</item>
+        <item name="android:statusBarColor">@color/theme_solar_status_bar</item>
+        <item name="android:windowBackground">@color/theme_solar_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_solar_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_solar_text_secondary</item>
+        <item name="colorSurface">@color/theme_solar_surface</item>
+        <item name="cardBackgroundColor">@color/theme_solar_surface</item>
+    </style>
+
+    <!-- 13. Graphite Slate -->
+    <style name="Theme.VibeFlow.Graphite" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_graphite_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_graphite_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_secondary</item>
+        <item name="colorSecondary">@color/theme_graphite_secondary</item>
+        <item name="android:statusBarColor">@color/theme_graphite_status_bar</item>
+        <item name="android:windowBackground">@color/theme_graphite_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_graphite_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_graphite_text_secondary</item>
+        <item name="colorSurface">@color/theme_graphite_surface</item>
+        <item name="cardBackgroundColor">@color/theme_graphite_surface</item>
+    </style>
+
+    <!-- 14. Aurora Mint -->
+    <style name="Theme.VibeFlow.Aurora" parent="Theme.VibeFlow">
+        <item name="colorPrimary">@color/theme_aurora_primary</item>
+        <item name="colorPrimaryVariant">@color/theme_aurora_primary_variant</item>
+        <item name="colorOnPrimary">@color/theme_base_on_secondary</item>
+        <item name="colorSecondary">@color/theme_aurora_secondary</item>
+        <item name="android:statusBarColor">@color/theme_aurora_status_bar</item>
+        <item name="android:windowBackground">@color/theme_aurora_window_bg</item>
+        <item name="android:textColorPrimary">@color/theme_aurora_text_primary</item>
+        <item name="android:textColorSecondary">@color/theme_aurora_text_secondary</item>
+        <item name="colorSurface">@color/theme_aurora_surface</item>
+        <item name="cardBackgroundColor">@color/theme_aurora_surface</item>
     </style>
 </resources>

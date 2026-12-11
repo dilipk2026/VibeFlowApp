@@ -21,6 +21,9 @@ public interface TaskDao {
     @Delete
     void delete(TaskEntity task);
 
+    @Query("DELETE FROM tasks WHERE id IN (:ids)")
+    void deleteMultiple(List<Long> ids);
+
     @Query("SELECT * FROM tasks ORDER BY createdAt DESC")
     LiveData<List<TaskEntity>> getAllTasks();
 
@@ -32,4 +35,16 @@ public interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE isCompleted = 0 ORDER BY priority DESC, dueDate ASC")
     LiveData<List<TaskEntity>> getPendingTasks();
+
+    @Query("SELECT * FROM tasks WHERE category = :category ORDER BY dueDate ASC")
+    List<TaskEntity> getTasksByCategorySync(String category);
+
+    @Query("SELECT * FROM tasks WHERE priority = :priority ORDER BY dueDate ASC")
+    List<TaskEntity> getTasksByPrioritySync(int priority);
+
+    @Query("SELECT * FROM tasks WHERE isCompleted = :completed ORDER BY dueDate ASC")
+    List<TaskEntity> getTasksByCompletedSync(boolean completed);
+
+    @Query("SELECT * FROM tasks WHERE (title LIKE '%' || :query || '%' OR description LIKE '%' || :query || '%' OR category LIKE '%' || :query || '%' OR tags LIKE '%' || :query || '%') ORDER BY dueDate ASC")
+    List<TaskEntity> searchTasksSync(String query);
 }

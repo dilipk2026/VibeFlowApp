@@ -7,12 +7,14 @@ public class AudioEffectsManager {
 
     public void initEqualizer(int audioSessionId) {
         if (equalizer != null) {
-            equalizer.release();
+            try {
+                equalizer.release();
+            } catch (Throwable ignored) {}
         }
         try {
             equalizer = new Equalizer(0, audioSessionId);
             equalizer.setEnabled(true);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             // Equalizer not supported on this device
             equalizer = null;
         }
@@ -20,13 +22,17 @@ public class AudioEffectsManager {
 
     public void setBandLevel(short band, short level) {
         if (equalizer != null) {
-            equalizer.setBandLevel(band, level);
+            try {
+                equalizer.setBandLevel(band, level);
+            } catch (Throwable ignored) {}
         }
     }
 
     public void release() {
         if (equalizer != null) {
-            equalizer.release();
+            try {
+                equalizer.release();
+            } catch (Throwable ignored) {}
             equalizer = null;
         }
     }

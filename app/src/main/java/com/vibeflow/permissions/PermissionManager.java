@@ -3,6 +3,7 @@ package com.vibeflow.permissions;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlarmManager;
+import android.app.AppOpsManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.UriPermission;
@@ -30,21 +31,17 @@ public class PermissionManager {
 
         // Special handling for Exact Alarms (Android 12+)
         if ("SCHEDULE_EXACT_ALARM".equals(model.getId())) {
-            if (currentSdk >= Build.VERSION_CODES.S) {
-                AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-                if (alarmManager != null && alarmManager.canScheduleExactAlarms()) {
-                    return PermissionStatus.GRANTED;
-                }
-                return PermissionStatus.DENIED;
-            }
-            return PermissionStatus.GRANTED;
+            return hasExactAlarmPermission(context) ? PermissionStatus.GRANTED : PermissionStatus.DENIED;
         }
 
         // Special handling for SAF Custom Storage
         if ("SAF_STORAGE".equals(model.getId())) {
-            List<UriPermission> persistedUris = context.getContentResolver().getPersistedUriPermissions();
-            if (persistedUris != null && !persistedUris.isEmpty()) {
-                return PermissionStatus.GRANTED;
+            try {
+                List<UriPermission> persistedUris = context.getContentResolver().getPersistedUriPermissions();
+                if (persistedUris != null && !persistedUris.isEmpty()) {
+                    return PermissionStatus.GRANTED;
+                }
+            } catch (Throwable ignored) {
             }
             return PermissionStatus.DENIED;
         }
@@ -55,15 +52,21 @@ public class PermissionManager {
             return PermissionStatus.GRANTED;
         }
 
-        int check = ContextCompat.checkSelfPermission(context, perm);
-        if (check == PackageManager.PERMISSION_GRANTED) {
-            return PermissionStatus.GRANTED;
+        try {
+            int check = ContextCompat.checkSelfPermission(context, perm);
+            if (check == PackageManager.PERMISSION_GRANTED) {
+                return PermissionStatus.GRANTED;
+            }
+        } catch (Throwable ignored) {
         }
 
         if (context instanceof Activity) {
-            boolean showRationale = ActivityCompat.shouldShowRequestPermissionRationale((Activity) context, perm);
-            if (!showRationale && PermissionRepository.hasBeenRequestedBefore(context, model.getId())) {
-                return PermissionStatus.PERMANENTLY_DENIED;
+            try {
+                boolean showRationale = ActivityCompat.shouldShowRequestPermissionRationale((Activity) context, perm);
+                if (!showRationale && PermissionRepository.hasBeenRequestedBefore(context, model.getId())) {
+                    return PermissionStatus.PERMANENTLY_DENIED;
+                }
+            } catch (Throwable ignored) {
             }
         }
 
@@ -75,27 +78,58 @@ public class PermissionManager {
     }
 
     public static boolean hasNotificationPermission(Context context) {
+        if (context == null) return false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
-                    == PackageManager.PERMISSION_GRANTED;
+            try {
+                return ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED;
+            } catch (Throwable e) {
+                return false;
+            }
         }
         return true;
     }
 
     public static boolean hasAudioPermission(Context context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO)
-                    == PackageManager.PERMISSION_GRANTED;
-        } else {
-            return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
-                    == PackageManager.PERMISSION_GRANTED;
+        if (context == null) return false;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO)
+                        == PackageManager.PERMISSION_GRANTED;
+            } else {
+                return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
+                        == PackageManager.PERMISSION_GRANTED;
+            }
+        } catch (Throwable e) {
+            return false;
         }
     }
 
     public static boolean hasExactAlarmPermission(Context context) {
+        if (context == null) return false;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-            return alarmManager != null && alarmManager.canScheduleExactAlarms();
+            try {
+                AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                if (alarmManager != null && alarmManager.canScheduleExactAlarms()) {
+                    return true;
+                }
+            } catch (Throwable ignored) {
+            }
+
+            try {
+                AppOpsManager appOps = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
+                if (appOps != null) {
+                    int mode = appOps.unsafeCheckOpRawNoThrow(
+                            "android:schedule_exact_alarm",
+                            android.os.Process.myUid(),
+                            context.getPackageName()
+                    );
+                    return mode == AppOpsManager.MODE_ALLOWED;
+                }
+            } catch (Throwable ignored) {
+            }
+
+            return false;
         }
         return true;
     }
@@ -110,21 +144,29 @@ public class PermissionManager {
 
     public static void openAppSettings(Context context) {
         if (context == null) return;
-        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-        Uri uri = Uri.fromParts("package", context.getPackageName(), null);
-        intent.setData(uri);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
+        try {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            Uri uri = Uri.fromParts("package", context.getPackageName(), null);
+            intent.setData(uri);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
     }
 
     public static void openExactAlarmSettings(Context context) {
         if (context == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-            intent.setData(Uri.parse("package:" + context.getPackageName()));
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
-        } else {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                intent.setData(Uri.parse("package:" + context.getPackageName()));
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+            } else {
+                openAppSettings(context);
+            }
+        } catch (Throwable e) {
             openAppSettings(context);
         }
     }

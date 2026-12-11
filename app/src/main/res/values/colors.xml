@@ -148,4 +148,44 @@
     <color name="theme_dark_text_primary">#F5F7FF</color>
     <color name="theme_dark_text_secondary">#CAC4D0</color>
     <color name="theme_dark_surface">#2B2930</color>
+
+    <!-- 11. Lavender Dream -->
+    <color name="theme_lavender_primary">#C084FC</color>
+    <color name="theme_lavender_primary_variant">#9333EA</color>
+    <color name="theme_lavender_secondary">#E879F9</color>
+    <color name="theme_lavender_status_bar">#12091F</color>
+    <color name="theme_lavender_window_bg">#12091F</color>
+    <color name="theme_lavender_text_primary">#F5F7FF</color>
+    <color name="theme_lavender_text_secondary">#E9D5FF</color>
+    <color name="theme_lavender_surface">#1F1133</color>
+
+    <!-- 12. Solar Gold -->
+    <color name="theme_solar_primary">#FACC15</color>
+    <color name="theme_solar_primary_variant">#D97706</color>
+    <color name="theme_solar_secondary">#F59E0B</color>
+    <color name="theme_solar_status_bar">#1C1403</color>
+    <color name="theme_solar_window_bg">#1C1403</color>
+    <color name="theme_solar_text_primary">#F5F7FF</color>
+    <color name="theme_solar_text_secondary">#FEF08A</color>
+    <color name="theme_solar_surface">#2D2005</color>
+
+    <!-- 13. Graphite Slate -->
+    <color name="theme_graphite_primary">#CBD5E1</color>
+    <color name="theme_graphite_primary_variant">#475569</color>
+    <color name="theme_graphite_secondary">#38BDF8</color>
+    <color name="theme_graphite_status_bar">#0F172A</color>
+    <color name="theme_graphite_window_bg">#0F172A</color>
+    <color name="theme_graphite_text_primary">#F8FAFC</color>
+    <color name="theme_graphite_text_secondary">#94A3B8</color>
+    <color name="theme_graphite_surface">#1E293B</color>
+
+    <!-- 14. Aurora Mint -->
+    <color name="theme_aurora_primary">#34D399</color>
+    <color name="theme_aurora_primary_variant">#059669</color>
+    <color name="theme_aurora_secondary">#00F0FF</color>
+    <color name="theme_aurora_status_bar">#041716</color>
+    <color name="theme_aurora_window_bg">#041716</color>
+    <color name="theme_aurora_text_primary">#F5F7FF</color>
+    <color name="theme_aurora_text_secondary">#A7F3D0</color>
+    <color name="theme_aurora_surface">#0A2826</color>
 </resources>
