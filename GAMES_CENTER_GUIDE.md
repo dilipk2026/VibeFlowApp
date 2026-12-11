@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Six Offline Mini-Games Guide
+# VibeFlow 1.0 — Six Offline Mini-Games Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Offline Games Center** provides 6 playable offline mini-games built natively in Java 17 with Neo-Glass 3D UI, high score persistence (`GameStatsManager.java`), and zero internet dependencies.
+The **VibeFlow 1.0 Offline Games Center** provides 6 playable offline mini-games built natively in Java 17 with Neo-Glass 3D UI, high score persistence (`GameStatsManager.java`), and zero internet dependencies.
 
 ---
 

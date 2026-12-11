@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Neo-Glass 3D Design System
+# VibeFlow 1.0 — Neo-Glass 3D Design System
 
 ## 1. Overview
-VibeFlow 2.0 adopts the **Neo-Glass 3D Design Language** — a modern, glassmorphic UI system featuring layered translucent card depth, subtle stroke bevel highlights, glossy gradients, animated progress rings, and high-contrast typography designed for maximum readability and touch friendliness.
+VibeFlow 1.0 adopts the **Neo-Glass 3D Design Language** — a modern, glassmorphic UI system featuring layered translucent card depth, subtle stroke bevel highlights, glossy gradients, animated progress rings, and high-contrast typography designed for maximum readability and touch friendliness.
 
 ---
 
@@ -20,7 +20,7 @@ VibeFlow 2.0 adopts the **Neo-Glass 3D Design Language** — a modern, glassmorp
 
 ## 3. Theme Foundation
 
-VibeFlow 2.0 supports 10 theme presets defined in `themes.xml`:
+VibeFlow 1.0 supports 10 theme presets defined in `themes.xml`:
 1. **Midnight Purple** (Default)
 2. **Ocean Blue**
 3. **Sunset Glow**

@@ -22,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="VIBEFLOW 2.0"
+            android:text="VIBEFLOW 1.0"
             android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="?attr/colorPrimary"
@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Version 2.0.0 (Build 36)"
+            android:text="Version 1.0.0 (Build 36)"
             android:textSize="12sp"
             android:textStyle="bold"
             android:textColor="#B8C1D6" />
@@ -60,7 +60,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="VibeFlow 2.0 is an offline-first productivity and audio environment built with Java 17, Android XML, Room Database, Media3 ExoPlayer, WorkManager, and Neo-Glass 3D Design System."
+                    android:text="VibeFlow 1.0 is an offline-first productivity and audio environment built with Java 17, Android XML, Room Database, Media3 ExoPlayer, WorkManager, and Neo-Glass Design System."
                     android:textSize="12sp"
                     android:textColor="?android:attr/textColorSecondary" />
             </LinearLayout>

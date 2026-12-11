@@ -1,10 +1,10 @@
-# VibeFlow 2.0 — Production Release Notes
+# VibeFlow 1.0 — Production Release Notes
 
-**Version**: 2.0.0 (Build 36)  
+**Version**: 1.0.0 (Build 36)  
 **Release Date**: March 2026  
 **Target SDK**: Android 16 (API Level 36)  
 
-## What's New in VibeFlow 2.0
+## What's New in VibeFlow 1.0
 - **Neo-Glass 3D Design Language**: Layered glass cards, glossy buttons, and gradient indicators across 12 dynamic theme presets.
 - **5 Primary Navigation Hubs**: Home Dashboard, Tasks, Music, Focus Workspace, and More Utility Hub.
 - **Advanced Task Management**: Subtasks checklist, 4 priority levels (Critical, High, Medium, Low), 6 categories, recurring repeat schedules (Daily, Weekly, Monthly, Yearly), exact alarm reminders, and 3-mode task calendar.

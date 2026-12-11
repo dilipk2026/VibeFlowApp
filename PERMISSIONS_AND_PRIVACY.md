@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Permissions & Privacy Documentation
+# VibeFlow 1.0 — Permissions & Privacy Documentation
 
 ## Privacy Philosophy
-VibeFlow 2.0 is an **offline-first application**. All user data (tasks, notes, journal entries, habits, focus history, and game scores) is stored strictly on the local device inside Room Database and SharedPreferences. No user data is ever transmitted to remote servers.
+VibeFlow 1.0 is an **offline-first application**. All user data (tasks, notes, journal entries, habits, focus history, and game scores) is stored strictly on the local device inside Room Database and SharedPreferences. No user data is ever transmitted to remote servers.
 
 ## Runtime Permissions Used
 - `POST_NOTIFICATIONS` (Android 13+): Used to display focus timer completion, alarm alerts, and task reminders.

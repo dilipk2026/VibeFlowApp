@@ -57,6 +57,7 @@ public class WidgetUtils {
             intent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, todoIds);
             context.sendBroadcast(intent);
+            manager.notifyAppWidgetViewDataChanged(todoIds, R.id.list_tasks);
         }
 
         int[] musicIds = manager.getAppWidgetIds(new ComponentName(context, MusicWidgetProvider.class));
@@ -97,6 +98,7 @@ public class WidgetUtils {
             intent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
             intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, habitIds);
             context.sendBroadcast(intent);
+            manager.notifyAppWidgetViewDataChanged(habitIds, R.id.list_habits);
         }
 
         int[] dashIds = manager.getAppWidgetIds(new ComponentName(context, DashboardWidgetProvider.class));

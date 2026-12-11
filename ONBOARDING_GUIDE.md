@@ -1,14 +1,14 @@
-# VibeFlow 2.0 — First-Time Onboarding & Permission Guide
+# VibeFlow 1.0 — First-Time Onboarding & Permission Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Onboarding System** provides a 5-step interactive setup experience for new users, guiding them through feature discovery, theme personalization, individual permission management, and setup completion.
+The **VibeFlow 1.0 Onboarding System** provides a 5-step interactive setup experience for new users, guiding them through feature discovery, theme personalization, individual permission management, and setup completion.
 
 ---
 
 ## 2. Onboarding Flow Screens
 
 1. **Screen 1 — Welcome (`WelcomeFragment`)**:
-   - VibeFlow 2.0 logo with pulse animation.
+   - VibeFlow 1.0 logo with pulse animation.
    - App tagline: `YOUR MUSIC. YOUR TASKS. YOUR FLOW.`
    - Overview card explaining the unified productivity & audio experience.
 
@@ -25,7 +25,7 @@ The **VibeFlow 2.0 Onboarding System** provides a 5-step interactive setup exper
 
 5. **Screen 5 — Setup Complete (`CompleteSetupFragment`)**:
    - Summary card showing selected theme and permission configuration.
-   - "Launch VibeFlow 2.0" button proceeding to `MainActivity`.
+   - "Launch VibeFlow 1.0" button proceeding to `MainActivity`.
 
 ---
 

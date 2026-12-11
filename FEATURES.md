@@ -1,4 +1,4 @@
-# VibeFlow 2.0 — Complete Feature Inventory
+# VibeFlow 1.0 — Complete Feature Inventory
 
 ## 1. Main Navigation & Dashboard
 - **5 Navigation Sections**: Home, Tasks, Music, Focus, More.

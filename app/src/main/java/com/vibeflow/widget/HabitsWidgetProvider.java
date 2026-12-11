@@ -99,9 +99,6 @@ public class HabitsWidgetProvider extends AppWidgetProvider {
     }
 
     private void notifyAllWidgets(Context context) {
-        AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(context, HabitsWidgetProvider.class));
-        onUpdate(context, manager, ids);
-        manager.notifyAppWidgetViewDataChanged(ids, R.id.list_habits);
+        WidgetUtils.notifyAllWidgetsChanged(context);
     }
 }

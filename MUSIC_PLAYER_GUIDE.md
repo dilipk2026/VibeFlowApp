@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Advanced Music Player System Guide
+# VibeFlow 1.0 — Advanced Music Player System Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Advanced Music Player** provides a local offline audio playback experience built on AndroidX Media3 ExoPlayer (`MusicSessionService.java`), featuring a Full-Screen Neo-Glass Player, Canvas-based Audio Visualizer, 10-preset Equalizer, Sleep Timer, Playlist Manager, and SAF folder scanner.
+The **VibeFlow 1.0 Advanced Music Player** provides a local offline audio playback experience built on AndroidX Media3 ExoPlayer (`MusicSessionService.java`), featuring a Full-Screen Neo-Glass Player, Canvas-based Audio Visualizer, 10-preset Equalizer, Sleep Timer, Playlist Manager, and SAF folder scanner.
 
 ---
 

@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="VibeFlow 2.0 Home Widgets Guide"
+            android:text="VibeFlow 1.0 Home Widgets Guide"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="?attr/colorPrimary" />

@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Database & Schema Migrations
+# VibeFlow 1.0 — Database & Schema Migrations
 
 ## Overview
-VibeFlow 2.0 uses **Room Database** (`AppDatabase.java`) at database version **5** with zero-data-loss migrations.
+VibeFlow 1.0 uses **Room Database** (`AppDatabase.java`) at database version **5** with zero-data-loss migrations.
 
 ## Room Entities (6 Tables)
 1. **`TaskEntity` (`tasks`)**: `id`, `title`, `description`, `priority`, `isCompleted`, `dueDate`, `createdAt`, `category`, `tags`, `repeatSchedule`, `subtasksJson`, `reminderTime`, `colorLabel`, `estimatedMinutes`, `startDate`.

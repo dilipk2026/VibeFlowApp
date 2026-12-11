@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Home-Screen Widgets Guide
+# VibeFlow 1.0 — Home-Screen Widgets Guide
 
 ## 1. Overview
-VibeFlow 2.0 provides **7 interactive Neo-Glass home-screen widgets** powered by `AppWidgetProvider`, `RemoteViews`, and `RemoteViewsService`. All widgets dynamically adopt the user's active theme and update automatically when database records change.
+VibeFlow 1.0 provides **7 interactive Neo-Glass home-screen widgets** powered by `AppWidgetProvider`, `RemoteViews`, and `RemoteViewsService`. All widgets dynamically adopt the user's active theme and update automatically when database records change.
 
 ---
 

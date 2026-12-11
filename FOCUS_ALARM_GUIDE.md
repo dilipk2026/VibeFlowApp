@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Focus Timer, Alarms & Smart Reminders Guide
+# VibeFlow 1.0 — Focus Timer, Alarms & Smart Reminders Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Focus & Alarm System** provides a Pomodoro focus workspace, customizable timer presets (Study 25m, Work 45m, Break 5m, Rest 15m), Focus Session History tracking, binaural ambient soundscapes, recurring alarms, and smart task reminder notifications.
+The **VibeFlow 1.0 Focus & Alarm System** provides a Pomodoro focus workspace, customizable timer presets (Study 25m, Work 45m, Break 5m, Rest 15m), Focus Session History tracking, binaural ambient soundscapes, recurring alarms, and smart task reminder notifications.
 
 ---
 

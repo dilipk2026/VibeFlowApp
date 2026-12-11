@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Architecture Documentation
+# VibeFlow 1.0 — Architecture Documentation
 
 ## Architecture Overview
-VibeFlow 2.0 follows standard Android architectural patterns combining MVVM, Repository Pattern, and Room Database.
+VibeFlow 1.0 follows standard Android architectural patterns combining MVVM, Repository Pattern, and Room Database.
 
 ### Package Hierarchy (`com.vibeflow`)
 - `data/`: Room entities (`TaskEntity`, `StickyNoteEntity`, `HabitEntity`, `JournalEntity`, `FocusSessionEntity`, `AlarmEntity`), DAOs, `AppDatabase.java`, `BackupManager.java`, and `TaskRepository.java`.

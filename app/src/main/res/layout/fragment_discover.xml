@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Explore what VibeFlow 2.0 can do for your daily routine."
+            android:text="Explore what VibeFlow 1.0 can do for your daily routine."
             android:textSize="13sp"
             android:textColor="?android:attr/textColorSecondary" />
 

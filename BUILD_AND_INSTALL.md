@@ -1,4 +1,4 @@
-# VibeFlow 2.0 — Build and Installation Guide
+# VibeFlow 1.0 — Build and Installation Guide
 
 ## System Requirements
 - **JDK Version**: Java 17 (OpenJDK 17 or JetBrains Runtime 17).

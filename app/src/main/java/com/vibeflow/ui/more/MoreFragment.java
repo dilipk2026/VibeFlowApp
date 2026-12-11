@@ -121,7 +121,7 @@ public class MoreFragment extends Fragment {
         binding.cardMoreWidgets.setVisibility(empty || "home screen widgets guide".contains(query) ? View.VISIBLE : View.GONE);
         binding.cardMoreBackup.setVisibility(empty || "full backup & restore".contains(query) ? View.VISIBLE : View.GONE);
         binding.cardMoreSettings.setVisibility(empty || "settings & theme engine".contains(query) ? View.VISIBLE : View.GONE);
-        binding.cardMoreAbout.setVisibility(empty || "about vibeflow 2.0".contains(query) ? View.VISIBLE : View.GONE);
+        binding.cardMoreAbout.setVisibility(empty || "about vibeflow 1.0".contains(query) ? View.VISIBLE : View.GONE);
     }
 
     @Override

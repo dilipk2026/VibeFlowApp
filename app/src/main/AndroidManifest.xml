@@ -76,7 +76,7 @@
         <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:exported="false"
-            android:label="Welcome to VibeFlow 2.0" />
+            android:label="Welcome to VibeFlow 1.0" />
 
         <activity
             android:name=".themes.ThemeGalleryActivity"
@@ -108,8 +108,15 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="vibeflow" />
+            </intent-filter>
+        </activity>
 
         <service
             android:name=".player.MusicSessionService"

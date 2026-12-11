@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Advanced Task Management System Guide
+# VibeFlow 1.0 — Advanced Task Management System Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Advanced Task Management System** provides a comprehensive productivity workspace featuring 4 priority levels (Critical, High, Medium, Low), 6 default categories (Personal, Work, Study, Shopping, Health, Other), JSON subtasks checklists, recurring repeat schedules (Daily, Weekly, Monthly, Yearly), `AlarmManager` exact reminders, real-time analytics, and a 3-mode task calendar.
+The **VibeFlow 1.0 Advanced Task Management System** provides a comprehensive productivity workspace featuring 4 priority levels (Critical, High, Medium, Low), 6 default categories (Personal, Work, Study, Shopping, Health, Other), JSON subtasks checklists, recurring repeat schedules (Daily, Weekly, Monthly, Yearly), `AlarmManager` exact reminders, real-time analytics, and a 3-mode task calendar.
 
 ---
 

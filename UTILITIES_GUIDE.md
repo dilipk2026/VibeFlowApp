@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — More Section & Utility Features Guide
+# VibeFlow 1.0 — More Section & Utility Features Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 More Utility Hub** (`MoreFragment.java` & `fragment_more.xml`) categorizes all application tools into 3 clear sections: Productivity & Planning, Creativity & Search, and Application & System.
+The **VibeFlow 1.0 More Utility Hub** (`MoreFragment.java` & `fragment_more.xml`) categorizes all application tools into 3 clear sections: Productivity & Planning, Creativity & Search, and Application & System.
 
 ---
 
@@ -18,7 +18,7 @@ The **VibeFlow 2.0 More Utility Hub** (`MoreFragment.java` & `fragment_more.xml`
   - Home Screen Widgets Guide (`WidgetGuideDialog.java`)
   - Full Backup & Restore (`BackupDialog.java`)
   - Settings & Theme Engine (`SettingsFragment.java` & `ThemeGalleryActivity.java`)
-  - About VibeFlow 2.0 (`AboutDialog.java`)
+  - About VibeFlow 1.0 (`AboutDialog.java`)
 
 ---
 

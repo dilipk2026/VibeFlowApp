@@ -1,4 +1,4 @@
-# VibeFlow 2.0 - Existing Features & Preservation Inventory
+# VibeFlow 1.0 - Existing Features & Preservation Inventory
 
 ## Preserved Core Features Checklist
 

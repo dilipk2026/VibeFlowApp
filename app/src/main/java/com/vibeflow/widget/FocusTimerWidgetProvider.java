@@ -83,8 +83,6 @@ public class FocusTimerWidgetProvider extends AppWidgetProvider {
     }
 
     private void notifyAllWidgets(Context context) {
-        AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(context, FocusTimerWidgetProvider.class));
-        onUpdate(context, manager, ids);
+        WidgetUtils.notifyAllWidgetsChanged(context);
     }
 }

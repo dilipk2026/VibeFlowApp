@@ -1,4 +1,4 @@
-# VibeFlow 2.0 - Phase-Wise Implementation Roadmap
+# VibeFlow 1.0 - Phase-Wise Implementation Roadmap
 
 ## Roadmap Overview
 

@@ -135,9 +135,6 @@ public class TodoWidgetProvider extends AppWidgetProvider {
     }
 
     private void notifyAllWidgets(Context context) {
-        AppWidgetManager manager = AppWidgetManager.getInstance(context);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(context, TodoWidgetProvider.class));
-        onUpdate(context, manager, ids);
-        manager.notifyAppWidgetViewDataChanged(ids, R.id.list_tasks);
+        WidgetUtils.notifyAllWidgetsChanged(context);
     }
 }

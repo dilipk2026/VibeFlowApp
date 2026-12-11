@@ -1,4 +1,4 @@
-# VibeFlow 2.0 — Automated & Manual Testing Report
+# VibeFlow 1.0 — Automated & Manual Testing Report
 
 ## Executive Summary
 - **Unit & Robolectric Test Suite**: Passed **41 / 41 tests** with 0 failures.

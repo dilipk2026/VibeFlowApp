@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Live component gallery for VibeFlow 2.0 Neo-Glass 3D UI system."
+            android:text="Live component gallery for VibeFlow 1.0 Neo-Glass UI system."
             android:textSize="13sp"
             android:textColor="?android:attr/textColorSecondary" />
 

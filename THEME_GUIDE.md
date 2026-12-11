@@ -1,7 +1,7 @@
-# VibeFlow 2.0 — Complete Theme Engine Guide
+# VibeFlow 1.0 — Complete Theme Engine Guide
 
 ## 1. Overview
-The **VibeFlow 2.0 Theme Engine** provides a production-grade, centralized, and persistent theme management architecture supporting **12 handcrafted Neo-Glass theme presets**, live color swatch previews, category filtering, search, live preview dialogs, instant activity recreation, status/navigation bar formatting, and automatic widget refreshes.
+The **VibeFlow 1.0 Theme Engine** provides a production-grade, centralized, and persistent theme management architecture supporting **12 handcrafted Neo-Glass theme presets**, live color swatch previews, category filtering, search, live preview dialogs, instant activity recreation, status/navigation bar formatting, and automatic widget refreshes.
 
 ---
 

@@ -1,4 +1,4 @@
-# VibeFlow 2.0 — Known Issues and Launcher Limitations
+# VibeFlow 1.0 — Known Issues and Launcher Limitations
 
 ## Launcher & OS Limitations
 1. **Widget Background Glassmorphism**: On certain third-party Android launchers, real-time background blur is restricted by launcher RemoteViews limitations. In these environments, VibeFlow automatically falls back to clean, semi-transparent rounded vector gradient card backgrounds (`widget_bg_purple`, etc.).
